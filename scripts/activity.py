@@ -6,8 +6,7 @@ import sys
 from xml.etree import ElementTree
 
 OUTPUT = Path(__file__).resolve().parents[1] / "public"
-COLS = 52
-DAYS = COLS * 7
+DAYS = 52 * 7
 
 
 def calendar(payload):
@@ -83,17 +82,19 @@ def dashboard(dates, counts, small=False):
     return svg(title, width, bottom+56, "\n".join(lines))
 
 
-def track(maze):
+def track(maze, columns=52):
     # Serpentine routes visit each calendar cell exactly once.
-    outer, inner = (7, COLS) if maze else (COLS, 7)
+    rows = DAYS // columns
+    outer, inner = (rows, columns) if maze else (columns, rows)
     for i in range(outer):
         for j in range(inner):
             k = inner-1-j if i % 2 else j
             yield (k, i) if maze else (i, k)
 
 
-def arcade(counts, maze=False):
-    route = list(track(maze))
+def arcade(counts, maze=False, columns=52):
+    rows = DAYS // columns
+    route = list(track(maze, columns))
     centers = [(x*20+22, y*20+22) for x, y in route]
     path = "M" + " ".join(f"{x},{y}" for x, y in centers)
     # A short pause at the end of the route gives the board time to reset.
@@ -105,12 +106,12 @@ def arcade(counts, maze=False):
     body = []
     delay = "0s" if maze else "-3s"
     if maze:
-        for row in range(6):
+        for row in range(rows-1):
             start = 12 if row % 2 == 0 else 34
-            body.append(f'<path d="M{start} {row*20+32}h1018" stroke="#7867e5" '
+            body.append(f'<path d="M{start} {row*20+32}h{columns*20-22}" stroke="#7867e5" '
                         'stroke-width="3" stroke-linecap="round" stroke-dasharray="93 10 44 10"/>')
     for i, ((col, row), (x, y)) in enumerate(zip(route, centers)):
-        count = counts[col*7+row]
+        count = counts[col*rows+row]
         shade = min(4, count.bit_length())
         color = ["#38496c", "#6554c7", "#8f6bff", "#169fc8", "#22d6cc"][shade]
         if count:
@@ -136,13 +137,14 @@ def arcade(counts, maze=False):
         actor += """<g class="runner" style="animation-delay:-3s;offset-distance:8.463%">
 <circle cx="-3" r="1.8" fill="#071633"/><circle cx="3" r="1.8" fill="#071633"/></g>"""
         title = "Contribution snake · one cell per day"
-    return svg(title, 1064, 164, "".join(body)+actor, css)
+    return svg(title, columns*20+24, rows*20+24, "".join(body)+actor, css)
 
 
 def build(payload):
     dates, counts = calendar(payload)
     images = {"stats": dashboard(dates, counts), "stats-mobile": dashboard(dates, counts, True),
-              "snake": arcade(counts), "maze": arcade(counts, True)}
+              "snake": arcade(counts), "maze": arcade(counts, True),
+              "snake-mobile": arcade(counts, columns=26), "maze-mobile": arcade(counts, True, 26)}
     OUTPUT.mkdir(exist_ok=True)
     for name, xml in images.items():
         ElementTree.fromstring(xml)

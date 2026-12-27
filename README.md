@@ -1,12 +1,12 @@
 <picture>
-  <source media="(max-width: 640px)" srcset="assets/hero-mobile.svg">
+  <source media="(max-width: 980px)" srcset="assets/hero-mobile.svg">
   <img width="100%" src="assets/hero.svg" alt="Nguyễn Thái Dương · AI engineering, software development and automation">
 </picture>
 
 <p align="center">
   <a href="https://github.com/dnt-indiadev">GitHub</a> &nbsp; · &nbsp;
-  <a href="https://github.com/dnt-indiadev?tab=repositories">All repositories</a> &nbsp; · &nbsp;
-  <a href="https://github.com/dnt-indiadev/dnt-indiadev/issues">Say hello</a>
+  <a href="https://github.com/dnt-indiadev?tab=repositories">Projects</a> &nbsp; · &nbsp;
+  <a href="https://github.com/dnt-indiadev/dnt-indiadev/issues">Say&nbsp;hello</a>
 </p>
 
 ## About me
@@ -15,7 +15,7 @@ I’m **Dương**, a developer working on computer vision, mobile apps and autom
 
 ## Featured projects
 
-### AI Engineering
+### <img width="24" align="absmiddle" src="assets/vision.svg" alt=""> AI Engineering
 
 **[Night traffic detection][vision]** · Python, YOLOv8, CVAT
 
@@ -25,13 +25,13 @@ What happens when you fine-tune a vehicle detector on just 12 images? In my lab,
 
 A lab on following a vehicle across frames, checking a 3D bounding box over time and projecting it onto the front camera view to spot alignment errors.
 
-### Software Development
+### <img width="24" align="absmiddle" src="assets/code.svg" alt=""> Software Development
 
 **[Sổ thu chi · Money Checker][money]** · Flutter, Dart, Hive
 
 An offline expense tracker with multiple wallets, currency conversion and monthly budgets. Transactions stay on the device. Users can export a spreadsheet or restore a JSON backup.
 
-### Automation
+### <img width="24" align="absmiddle" src="assets/flow.svg" alt=""> Automation
 
 **[Telegram reply bot][bot]** · Node.js, Telegraf
 
@@ -54,18 +54,24 @@ A small bot that handles the start command and replies to incoming Telegram mess
 ## GitHub activity
 
 <picture>
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/dnt-indiadev/dnt-indiadev/visuals/stats-mobile.svg">
+  <source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/dnt-indiadev/dnt-indiadev/visuals/stats-mobile.svg">
   <img width="100%" src="https://raw.githubusercontent.com/dnt-indiadev/dnt-indiadev/visuals/stats.svg" alt="Contributions, active days, current and longest streaks, and weekly activity over the last 52 weeks">
 </picture>
 
-Each column below covers seven days, oldest on the left. Brighter cells mark days with more contributions.
+Each cell represents one day. Read down each column, starting on the left. Brighter cells mark more contributions.
 
-<img width="100%" src="https://raw.githubusercontent.com/dnt-indiadev/dnt-indiadev/visuals/snake.svg" alt="Animated snake tracing my daily contributions">
+<picture>
+  <source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/dnt-indiadev/dnt-indiadev/visuals/snake-mobile.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/dnt-indiadev/dnt-indiadev/visuals/snake.svg" alt="Animated snake tracing my daily contributions">
+</picture>
 
 <details>
 <summary>Watch the drone collect the same contributions in a maze</summary>
 
-<img width="100%" src="https://raw.githubusercontent.com/dnt-indiadev/dnt-indiadev/visuals/maze.svg" alt="An animated gold drone collecting dots on the contribution calendar">
+<picture>
+  <source media="(max-width: 980px)" srcset="https://raw.githubusercontent.com/dnt-indiadev/dnt-indiadev/visuals/maze-mobile.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/dnt-indiadev/dnt-indiadev/visuals/maze.svg" alt="An animated gold drone collecting dots on the contribution calendar">
+</picture>
 
 </details>
 

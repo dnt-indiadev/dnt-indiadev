@@ -35,7 +35,7 @@ jobs:
       - name: Publish changed images
         working-directory: public
         run: |
-          git add -- stats.svg stats-mobile.svg snake.svg maze.svg
+          git add -- stats.svg stats-mobile.svg snake.svg snake-mobile.svg maze.svg maze-mobile.svg
           if git diff --cached --quiet; then
             echo "Images already up to date"
             exit 0

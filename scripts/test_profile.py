@@ -2,6 +2,7 @@ from datetime import date, timedelta
 from pathlib import Path
 import re
 import unittest
+from itertools import product
 from xml.etree import ElementTree as ET
 
 import activity
@@ -32,12 +33,13 @@ class Profile(unittest.TestCase):
             activity.calendar({"errors": ["unavailable"]})
 
     def test_routes(self):
-        for maze in (False, True):
-            path = list(activity.track(maze))
-            self.assertEqual(set(path), {(i, j) for i in range(52) for j in range(7)})
+        for maze, columns in product((False, True), (52, 26)):
+            path = list(activity.track(maze, columns))
+            self.assertEqual(len(path), 364)
+            self.assertEqual(set(path), set(product(range(columns), range(364 // columns))))
             for (x, y), (a, b) in zip(path, path[1:]):
                 self.assertEqual(abs(x-a) + abs(y-b), 1)
-            svg = activity.arcade([1]*364, maze)
+            svg = activity.arcade([1]*364, maze, columns)
             self.assertIn("prefers-reduced-motion", svg)
             ET.fromstring(svg)
 

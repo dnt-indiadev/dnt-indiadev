@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="url(#neon)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+  <style>@media (prefers-color-scheme:dark){#a{stop-color:#57f5ee}#b{stop-color:#c095ff}}</style>
+  <linearGradient id="neon"><stop id="a" stop-color="#007594"/><stop id="b" offset="1" stop-color="#7042d6"/></linearGradient>
+  <path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/>
+</svg>
