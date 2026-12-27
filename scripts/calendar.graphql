@@ -1,0 +1,14 @@
+query {
+  user(login: "dnt-indiadev") {
+    contributionsCollection {
+      contributionCalendar {
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+          }
+        }
+      }
+    }
+  }
+}

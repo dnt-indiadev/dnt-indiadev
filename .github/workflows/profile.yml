@@ -1,0 +1,46 @@
+name: Refresh profile
+on:
+  schedule:
+    - cron: '23 2,14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: profile-visuals
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.repository == 'dnt-indiadev/dnt-indiadev' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test calendar logic, banner and local links
+        run: python3 -m unittest discover -s scripts -v
+      - name: Check out published images
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: visuals
+          path: public
+      - name: Read GitHub calendar and render SVGs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api graphql -F query=@scripts/calendar.graphql | python3 scripts/activity.py
+      - name: Publish changed images
+        working-directory: public
+        run: |
+          git add -- stats.svg stats-mobile.svg snake.svg maze.svg
+          if git diff --cached --quiet; then
+            echo "Images already up to date"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh contribution graphics'
+          git push origin HEAD:visuals

@@ -1,0 +1,1 @@
+The monochrome marks come from [Simple Icons](https://github.com/simple-icons/simple-icons/tree/bdb4f106a53f2468024038146b41b590200caa87/icons) (CC0-1.0). Each mark sits on a rounded tile with a custom foreground color. Trademarks belong to their respective owners.
