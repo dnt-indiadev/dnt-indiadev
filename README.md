@@ -15,41 +15,54 @@ I’m **Dương**, a developer working on computer vision, mobile apps and autom
 
 ## Featured projects
 
-### <img width="24" align="absmiddle" src="assets/vision.svg" alt=""> AI Engineering
-
-**[Night traffic detection][vision]** · Python, YOLOv8, CVAT
-
-What happens when you fine-tune a vehicle detector on just 12 images? In my lab, precision rose from 92.5% to 98.8%, but recall dropped from 48.9% to 20.6%. The detector missed more vehicles. My [experiment report][report] covers the trade-off and the limits of using model-generated labels on 20 test images.
-
-**[Robotaxi tracking][tracking]** · 3D annotation, camera and LiDAR
-
-A lab on following a vehicle across frames, checking a 3D bounding box over time and projecting it onto the front camera view to spot alignment errors.
-
 ### <img width="24" align="absmiddle" src="assets/code.svg" alt=""> Software Development
 
 **[Sổ thu chi · Money Checker][money]** · Flutter, Dart, Hive
 
-An offline expense tracker with multiple wallets, currency conversion and monthly budgets. Transactions stay on the device. Users can export a spreadsheet or restore a JSON backup.
+An offline expense tracker for multiple wallets and currencies. The [backup tests][backup] verify that imports skip duplicate transactions and leave existing records intact if a file is corrupt.
+
+**yakurtlife** · Offline mobile sync · [Private repo][yakurtlife]
+
+When a connection drops, the Flutter app queues edits locally using Drift and SQLite. It syncs pending changes with a FastAPI backend. Tests cover retries, duplicate requests and database upgrades.
+
+### <img width="24" align="absmiddle" src="assets/vision.svg" alt=""> AI Engineering
+
+**[Night traffic detection][vision]** · Python, YOLOv8, CVAT
+
+After fine-tuning on 12 images, the detector missed more vehicles. Precision rose from 92.5% to 98.8%, but recall fell from 48.9% to 20.6%. The [lab report][report] explains the limits of evaluating against model-generated labels on 20 test images.
 
 ### <img width="24" align="absmiddle" src="assets/flow.svg" alt=""> Automation
 
+**TTKL** · Data migration tools · [Private repo][ttkl]
+
+I wrote Python command-line tools to validate data and preview a migration before writing changes. The tools also support backups and rollback.
+
 **[Telegram reply bot][bot]** · Node.js, Telegraf
 
-A small bot that handles the start command and replies to incoming Telegram messages. I also use [GitHub Actions][workflow] to turn my contribution history into the graphics below.
+The bot sends incoming text to the OpenAI API and posts the reply in the same Telegram chat.
 
 ## Tech stack
 
 <p>
-  <img src="assets/icons/python.svg" width="48" alt="Python">
-  <img src="assets/icons/jupyter.svg" width="48" alt="Jupyter">
-  <img src="assets/icons/docker.svg" width="48" alt="Docker">
   <img src="assets/icons/flutter.svg" width="48" alt="Flutter">
   <img src="assets/icons/dart.svg" width="48" alt="Dart">
+  <img src="assets/icons/sqlite.svg" width="48" alt="SQLite">
+  <img src="assets/icons/python.svg" width="48" alt="Python">
+  <img src="assets/icons/fastapi.svg" width="48" alt="FastAPI">
+  <img src="assets/icons/sqlalchemy.svg" width="48" alt="SQLAlchemy">
   <img src="assets/icons/javascript.svg" width="48" alt="JavaScript">
   <img src="assets/icons/nodedotjs.svg" width="48" alt="Node.js">
+  <img src="assets/icons/typescript.svg" width="48" alt="TypeScript">
+  <img src="assets/icons/threedotjs.svg" width="48" alt="Three.js">
   <img src="assets/icons/git.svg" width="48" alt="Git">
   <img src="assets/icons/githubactions.svg" width="48" alt="GitHub Actions">
 </p>
+
+- **Mobile** · Flutter, Dart, Provider, Riverpod, GoRouter
+- **Storage & APIs** · SQLite, Drift, Hive, FastAPI, SQLAlchemy
+- **Computer vision** · Python, YOLOv8, CVAT, Jupyter
+- **Web & bots** · TypeScript, Three.js, Vite, JavaScript, Node.js, Telegraf
+- **Testing & CI** · Flutter widget tests, Python unittest, Git, [GitHub Actions][workflow]
 
 ## GitHub activity
 
@@ -83,7 +96,9 @@ Each cell represents one day. Read down each column, starting on the left. Brigh
 
 [vision]: https://github.com/dnt-indiadev/K4-L2-DAY08-NguyenThaiDuong-2A202602190-AIAssistedAnnotation
 [report]: https://github.com/dnt-indiadev/K4-L2-DAY08-NguyenThaiDuong-2A202602190-AIAssistedAnnotation/blob/main/reports/REPORT.md
-[tracking]: https://github.com/dnt-indiadev/K4-L2-DAY14-NguyenThaiDuong-2A202602190-RobotaxiTrackingFusion
 [money]: https://github.com/dnt-indiadev/TTCN-G32-PersonalManagementPurchase
+[backup]: https://github.com/dnt-indiadev/TTCN-G32-PersonalManagementPurchase/blob/main/test/backup_service_test.dart
+[yakurtlife]: https://github.com/dnt-indiadev/yakurtlife "Private repository · Collaborators only"
+[ttkl]: https://github.com/dnt-indiadev/TTKL "Private repository · Collaborators only"
 [bot]: https://github.com/dnt-indiadev/duong2406_bot
 [workflow]: https://github.com/dnt-indiadev/dnt-indiadev/actions/workflows/profile.yml
