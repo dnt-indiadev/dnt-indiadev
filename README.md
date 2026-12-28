@@ -31,6 +31,10 @@ When a connection drops, the Flutter app queues edits locally using Drift and SQ
 
 After fine-tuning on 12 images, the detector missed more vehicles. Precision rose from 92.5% to 98.8%, but recall fell from 48.9% to 20.6%. The [lab report][report] explains the limits of evaluating against model-generated labels on 20 test images.
 
+**[Robotaxi tracking][tracking]** · 3D annotation, camera and LiDAR
+
+A lab on following a vehicle across frames, checking a 3D bounding box over time and projecting it onto the front camera view to spot alignment errors.
+
 ### <img width="24" align="absmiddle" src="assets/flow.svg" alt=""> Automation
 
 **TTKL** · Data migration tools · [Private repo][ttkl]
@@ -96,6 +100,7 @@ Each cell represents one day. Read down each column, starting on the left. Brigh
 
 [vision]: https://github.com/dnt-indiadev/K4-L2-DAY08-NguyenThaiDuong-2A202602190-AIAssistedAnnotation
 [report]: https://github.com/dnt-indiadev/K4-L2-DAY08-NguyenThaiDuong-2A202602190-AIAssistedAnnotation/blob/main/reports/REPORT.md
+[tracking]: https://github.com/dnt-indiadev/K4-L2-DAY14-NguyenThaiDuong-2A202602190-RobotaxiTrackingFusion
 [money]: https://github.com/dnt-indiadev/TTCN-G32-PersonalManagementPurchase
 [backup]: https://github.com/dnt-indiadev/TTCN-G32-PersonalManagementPurchase/blob/main/test/backup_service_test.dart
 [yakurtlife]: https://github.com/dnt-indiadev/yakurtlife "Private repository · Collaborators only"
